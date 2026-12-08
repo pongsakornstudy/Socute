@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pink-bg: #fff3f7;
+    --pink-bg-deep: #ffe4ee;
+    --pink-card: #fffdfd;
+    --pink-soft: #fff0f5;
+    --pink-border: #f6c4d4;
+    --pink-accent: #f38bae;
+    --pink-accent-dark: #e26d95;
+    --brown-text: #5d3d46;
+    --brown-muted: #9b737f;
+    --gold-star: #f9c851;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Mali', 'Prompt', 'Fredoka', sans-serif;
+    background: radial-gradient(circle at 12% 15%, #fff9fb 0%, #ffeef4 45%, #ffe3ed 100%);
+    color: var(--brown-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+    font-family: inherit;
+  }
+}
+
+/* Custom Pastel Storybook Utilities */
+.font-display {
+  font-family: 'Fredoka', 'Mali', sans-serif;
+}
+
+.storybook-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+  border: 2px solid #f7cad8;
+  border-radius: 26px;
+  box-shadow:
+    0 8px 24px -6px rgba(232, 134, 166, 0.18),
+    0 2px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.storybook-pill {
+  background: linear-gradient(180deg, #fffefe 0%, #fff2f6 100%);
+  border: 2px solid #f7c7d6;
+  box-shadow: 0 4px 12px rgba(235, 138, 171, 0.14);
+}
+
+.pink-btn {
+  background: linear-gradient(180deg, #ffb4cc 0%, #f58cb0 100%);
+  border: 2px solid #ec7ca3;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(173, 56, 98, 0.3);
+  box-shadow:
+    0 4px 12px rgba(243, 139, 174, 0.35),
+    0 2px 0 rgba(255, 255, 255, 0.45) inset;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.pink-btn:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.03);
+  box-shadow:
+    0 6px 16px rgba(243, 139, 174, 0.45),
+    0 2px 0 rgba(255, 255, 255, 0.55) inset;
+}
+
+.pink-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.soft-action-btn {
+  background: linear-gradient(180deg, #fff4f8 0%, #ffdbe8 100%);
+  border: 1.8px solid #f5b4ca;
+  color: #6b414d;
+  box-shadow:
+    0 3px 8px rgba(236, 138, 171, 0.18),
+    0 1.5px 0 rgba(255, 255, 255, 0.85) inset;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.soft-action-btn:hover {
+  transform: translateY(-1.5px);
+  background: linear-gradient(180deg, #ffeef4 0%, #ffcee0 100%);
+  box-shadow: 0 5px 12px rgba(236, 138, 171, 0.28);
+}
+
+.soft-action-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Pastel Pink Gingham Trim (inspired by reference image bottom border!) */
+.gingham-pink {
+  background-color: #ffdce8;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55) 50%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.55) 50%, transparent 50%);
+  background-size: 24px 24px;
+}
+
+.scallop-top {
+  background: radial-gradient(circle at 16px 0, transparent 14px, #ffdce8 14.5px);
+  background-size: 32px 16px;
+}
+
+/* Pet & UI Animations */
+@keyframes petBreathe {
+  0%, 100% {
+    transform: translateY(0px) scaleX(1) scaleY(1);
+  }
+  50% {
+    transform: translateY(-4px) scaleX(1.025) scaleY(0.975);
+  }
+}
+
+@keyframes petHappyBounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-16px) scale(0.95, 1.07) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.06, 0.94) rotate(2deg);
+  }
+  75% {
+    transform: translateY(-12px) scale(0.97, 1.05) rotate(3deg);
+  }
+}
+
+@keyframes petHungryShake {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(-2.5px, -2px) rotate(-2deg);
+  }
+  40% {
+    transform: translate(2.5px, 0px) rotate(2deg);
+  }
+  60% {
+    transform: translate(-2px, -3px) rotate(-1.5deg);
+  }
+  80% {
+    transform: translate(2px, 0px) rotate(1.5deg);
+  }
+}
+
+@keyframes petChew {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1) translateY(0);
+  }
+  30% {
+    transform: scaleX(1.06) scaleY(0.93) translateY(3px);
+  }
+  65% {
+    transform: scaleX(0.96) scaleY(1.04) translateY(-4px);
+  }
+}
+
+@keyframes petSleep {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1) translateY(2px);
+  }
+  50% {
+    transform: scaleX(1.04) scaleY(0.95) translateY(4px);
+  }
+}
+
+@keyframes earWiggleLeft {
+  0%, 86%, 100% {
+    transform: rotate(0deg);
+  }
+  90% {
+    transform: rotate(-10deg);
+  }
+  95% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes earWiggleRight {
+  0%, 84%, 100% {
+    transform: rotate(0deg);
+  }
+  89% {
+    transform: rotate(10deg);
+  }
+  94% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes wingFlapLeft {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes wingFlapRight {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes tailWag {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes eyeBlink {
+  0%, 44%, 48%, 94%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(0.9);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(12deg);
+  }
+}
+
+@keyframes scanBeam {
+  0% {
+    top: 4%;
+  }
+  50% {
+    top: 90%;
+  }
+  100% {
+    top: 4%;
+  }
+}
+
+@keyframes sunDrift {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animate-pet-idle {
+  animation: petBreathe 2.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-pet-happy {
+  animation: petHappyBounce 0.72s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-pet-hungry {
+  animation: petHungryShake 0.45s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-pet-eating {
+  animation: petChew 0.42s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-pet-sleepy {
+  animation: petSleep 3.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-ear-left {
+  animation: earWiggleLeft 4.5s ease-in-out infinite;
+  transform-origin: 75% 75%;
+}
+
+.animate-ear-right {
+  animation: earWiggleRight 4.9s ease-in-out infinite;
+  transform-origin: 25% 75%;
+}
+
+.animate-wing-left {
+  animation: wingFlapLeft 1.2s ease-in-out infinite;
+  transform-origin: 85% 45%;
+}
+
+.animate-wing-right {
+  animation: wingFlapRight 1.2s ease-in-out infinite;
+  transform-origin: 15% 45%;
+}
+
+.animate-tail {
+  animation: tailWag 1.8s ease-in-out infinite;
+  transform-origin: 15% 85%;
+}
+
+.animate-eye-blink {
+  animation: eyeBlink 4.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-float-up {
+  animation: floatUp 1.5s ease-out forwards;
+}
+
+.animate-twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2s ease-in-out infinite;
+}
+
+/* Custom cute scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fff1f6;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: #f5b7cc;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ec92b1;
+}
